@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Pick the right AI tool for one specific job</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      a { min-height: 2rem; }
+
+      :root {
+        --bg: #fbfbf8;
+        --surface: #ffffff;
+        --ink: #1a1c19;
+        --muted: #5b6058;
+        --faint: #83897f;
+        --line: #e1e2da;
+        --accent: #0d5c40;
+        --accent-ink: #0d5c40;
+        --accent-soft: #e8f1ec;
+        --warn-bg: #fdf4e2;
+        --warn-ink: #75520d;
+        --warn-line: #ecd9ac;
+        --chip-bg: #eef0e9;
+        --radius: 10px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #131511;
+          --surface: #1b1e19;
+          --ink: #eceee8;
+          --muted: #a6aba1;
+          --faint: #7e8478;
+          --line: #2e322b;
+          --accent: #57c493;
+          --accent-ink: #7fd3ab;
+          --accent-soft: #1a2f26;
+          --warn-bg: #38300f;
+          --warn-ink: #ecc979;
+          --warn-line: #5c4d1e;
+          --chip-bg: #262a23;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Source Sans 3", -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3 { font-family: "Newsreader", Georgia, serif; line-height: 1.2; margin: 0; }
+      p { margin: 0 0 1em; }
+      a { color: var(--accent-ink); text-underline-offset: 3px; }
+      a:hover { text-decoration-thickness: 2px; }
+
+      .wrap { max-width: 780px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- header ---------- */
+      header.site {
+        border-bottom: 1px solid var(--line);
+        background: var(--bg);
+      }
+      .site-inner {
+        max-width: 780px; margin: 0 auto; padding: 0 20px;
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        min-height: 56px;
+      }
+      .wordmark {
+        font-family: "Newsreader", Georgia, serif; font-weight: 700; font-size: 19px;
+        color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px;
+        white-space: nowrap; flex: none;
+      }
+      .wordmark span { color: var(--accent); }
+      nav.top { display: flex; gap: 4px; flex-wrap: wrap; }
+      nav.top a {
+        color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 600;
+        padding: 10px 10px; display: inline-flex; align-items: center; min-height: 44px; border-radius: 8px;
+      }
+      nav.top a:hover { color: var(--ink); background: var(--chip-bg); }
+
+      /* ---------- pages ---------- */
+      .page { display: none; }
+      .page.active { display: block; }
+      main { padding: 44px 0 30px; }
+
+      /* ---------- home ---------- */
+      .hero h1 { font-size: clamp(34px, 6vw, 50px); font-weight: 700; letter-spacing: -0.01em; max-width: 640px; }
+      .hero .sub { font-size: 20px; color: var(--muted); margin-top: 16px; max-width: 600px; line-height: 1.5; }
+      .hero .intro { margin-top: 22px; max-width: 640px; font-size: 17.5px; }
+
+      .index-head {
+        display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+        margin: 48px 0 6px; padding-bottom: 10px; border-bottom: 2px solid var(--ink);
+      }
+      .index-head h2 { font-size: 24px; }
+      .index-head .count { color: var(--faint); font-size: 15px; white-space: nowrap; }
+
+      .trow {
+        display: grid; grid-template-columns: 44px 1fr auto; gap: 6px 14px;
+        padding: 20px 4px; border-bottom: 1px solid var(--line);
+        text-decoration: none; color: var(--ink); align-items: start;
+      }
+      .trow:hover .t-title { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+      .t-num { font-family: "Newsreader", Georgia, serif; font-size: 22px; color: var(--faint); line-height: 1.25; }
+      .t-title { font-family: "Newsreader", Georgia, serif; font-size: 21px; font-weight: 600; line-height: 1.3; }
+      .t-tools { font-size: 14.5px; font-weight: 700; color: var(--accent-ink); margin-top: 2px; }
+      .t-teaser { color: var(--muted); font-size: 16px; margin-top: 4px; max-width: 560px; }
+      .chip {
+        font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+        background: var(--accent-soft); color: var(--accent-ink); white-space: nowrap; margin-top: 4px;
+      }
+      .chip.pending { background: var(--warn-bg); color: var(--warn-ink); }
+
+      .home-note {
+        margin-top: 34px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 18px 20px; font-size: 15.5px; color: var(--muted);
+      }
+      .home-note strong { color: var(--ink); }
+
+      /* ---------- article ---------- */
+      .crumb { font-size: 15px; margin-bottom: 22px; }
+      .crumb a { color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; min-height: 36px; }
+      .crumb a:hover { color: var(--ink); text-decoration: underline; }
+      article h1 { font-size: clamp(30px, 5.4vw, 42px); font-weight: 700; letter-spacing: -0.01em; }
+      article .lede { font-size: 19px; color: var(--muted); margin-top: 14px; line-height: 1.55; }
+      article h2 { font-size: 26px; font-weight: 700; margin: 40px 0 12px; }
+      article h3 { font-size: 20px; font-weight: 600; margin: 26px 0 8px; }
+      article ul, article ol { margin: 0 0 1em; padding-left: 24px; }
+      article li { margin-bottom: 6px; }
+      .tools-line { font-size: 15px; color: var(--muted); margin-top: 12px; }
+      .tools-line a { font-weight: 600; }
+
+      .verdict {
+        background: var(--accent-soft); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 20px 22px; margin: 26px 0;
+      }
+      .verdict .v-label { font-weight: 700; color: var(--accent-ink); font-size: 15px; margin-bottom: 6px; }
+      .verdict p { margin: 0; font-size: 17.5px; }
+
+      .note {
+        background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: var(--radius);
+        padding: 14px 18px; margin: 22px 0; font-size: 15.5px; color: var(--warn-ink);
+      }
+      .note strong { font-weight: 700; }
+
+      table.data { width: 100%; border-collapse: collapse; margin: 18px 0 8px; font-size: 16px; background: var(--surface); }
+      table.data caption { text-align: left; font-size: 14.5px; color: var(--faint); padding-bottom: 8px; caption-side: top; }
+      table.data th, table.data td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+      table.data thead th { background: var(--chip-bg); font-weight: 700; }
+      table.data td.num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .table-note { font-size: 15px; color: var(--muted); margin-top: 6px; }
+
+      .pick {
+        border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+        padding: 16px 20px; margin: 0 0 12px;
+      }
+      .pick .p-if { font-weight: 700; }
+      .pick .p-then { color: var(--accent-ink); font-weight: 700; }
+      .pick p { margin: 0; }
+
+      .disclosure {
+        margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line);
+        font-size: 14.5px; color: var(--faint);
+      }
+      .disclosure p { margin: 0 0 8px; }
+
+      /* ---------- placeholder pages ---------- */
+      .status-banner {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-line);
+        font-weight: 700; font-size: 15px; padding: 8px 14px; border-radius: 999px; margin: 20px 0 6px;
+      }
+      .status-banner .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--warn-ink); flex: none; }
+
+      /* ---------- footer ---------- */
+      footer.site { border-top: 1px solid var(--line); margin-top: 40px; }
+      .foot-inner {
+        max-width: 780px; margin: 0 auto; padding: 26px 20px 40px;
+        font-size: 14.5px; color: var(--faint); display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between;
+      }
+      .foot-inner nav { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+      .foot-inner a { color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; min-height: 36px; }
+      .foot-inner a:hover { text-decoration: underline; }
+
+      /* ---------- mobile ---------- */
+      @media (max-width: 640px) {
+        .site-inner { flex-direction: column; align-items: flex-start; gap: 0; padding-top: 6px; padding-bottom: 8px; }
+        nav.top { margin-left: -6px; }
+        main { padding-top: 32px; }
+        .trow { grid-template-columns: 30px 1fr; }
+        .trow .chip { grid-column: 2; justify-self: start; }
+        nav.top a { padding: 10px 6px; font-size: 14px; }
+        table.data, table.data tbody, table.data tr, table.data td { display: block; width: 100%; }
+        table.data thead { display: none; }
+        table.data tr { border: 1px solid var(--line); margin-bottom: 12px; background: var(--surface); }
+        table.data td { border: none; border-bottom: 1px solid var(--line); padding: 8px 12px; }
+        table.data td:last-child { border-bottom: none; }
+        table.data td::before {
+          content: attr(data-label); display: block; font-size: 13px; font-weight: 700;
+          color: var(--faint); margin-bottom: 2px;
+        }
+        table.data td.num { text-align: left; white-space: normal; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <div class="site-inner">
+        <a class="wordmark" href="#/">one job<span>,</span> one pick</a>
+        <nav class="top" aria-label="Comparisons">
+          <a href="#/shopify-seo">Shopify SEO</a>
+          <a href="#/product-video">Ad video</a>
+          <a href="#/thesis-polish">Thesis polish</a>
+          <a href="#/birthday-video">Birthday video</a>
+          <a href="#/etsy-hoodie">Etsy hoodies</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+
+      <!-- ================= HOME ================= -->
+      <section class="page" id="page-home">
+        <div class="hero">
+          <h1>Pick the right AI tool for one specific job</h1>
+          <p class="sub">Short head-to-head comparisons for narrow tasks, so you can decide in minutes instead of testing ten tools.</p>
+          <p class="intro">Every page here takes one concrete task and compares two or three tools for it. We look at current pricing and the feature differences that actually affect the result, not long checklists. Each page ends with a clear verdict that starts with “Pick this one if…”, so you know which tool fits your situation and which you can skip. No directory to browse, no rankings of everything. Just a straight answer for the job you came with.</p>
+        </div>
+
+        <div class="index-head">
+          <h2>The comparisons</h2>
+          <span class="count">3 published · 2 in progress</span>
+        </div>
+
+        <a class="trow" href="#/shopify-seo">
+          <span class="t-num">1</span>
+          <span>
+            <span class="t-title">Shopify SEO blog writing</span>
+            <span class="t-tools" style="display:block">Frase vs Writesonic</span>
+            <span class="t-teaser" style="display:block">Which one fits a Shopify store's SEO blog workflow and budget.</span>
+          </span>
+          <span class="chip">Full comparison</span>
+        </a>
+
+        <a class="trow" href="#/product-video">
+          <span class="t-num">2</span>
+          <span>
+            <span class="t-title">Product photo to ad video</span>
+            <span class="t-tools" style="display:block">Invideo vs Pollo vs YouArt</span>
+            <span class="t-teaser" style="display:block">Which turns a single product photo into a usable ad video.</span>
+          </span>
+          <span class="chip">Full comparison</span>
+        </a>
+
+        <a class="trow" href="#/thesis-polish">
+          <span class="t-num">3</span>
+          <span>
+            <span class="t-title">Thesis and dissertation polishing</span>
+            <span class="t-tools" style="display:block">Wordvice AI vs Frase</span>
+            <span class="t-teaser" style="display:block">Which is better for polishing a thesis or dissertation draft.</span>
+          </span>
+          <span class="chip">Full comparison</span>
+        </a>
+
+        <a class="trow" href="#/birthday-video">
+          <span class="t-num">4</span>
+          <span>
+            <span class="t-title">Old photo for a birthday video</span>
+            <span class="t-tools" style="display:block">VisionStory vs Pollo</span>
+            <span class="t-teaser" style="display:block">Which makes an old photo talk convincingly for a parent's birthday video.</span>
+          </span>
+          <span class="chip pending">In progress</span>
+        </a>
+
+        <a class="trow" href="#/etsy-hoodie">
+          <span class="t-num">5</span>
+          <span>
+            <span class="t-title">Etsy hoodie designs and mockups</span>
+            <span class="t-tools" style="display:block">Vaybel</span>
+            <span class="t-teaser" style="display:block">Vaybel for Etsy print-on-demand: how it handles hoodie designs and mockups, and who it suits.</span>
+          </span>
+          <span class="chip pending">In progress</span>
+        </a>
+
+        <div class="home-note">
+          <strong>How these pages work:</strong> prices and features come from each tool's official pages. Where a hands-on test hasn't been run yet, the page says so plainly — a comparison based on published pricing and documentation is labelled as exactly that, never dressed up as a review.
+        </div>
+      </section>
+
+      <!-- ================= ARTICLE 1: SHOPIFY SEO ================= -->
+      <section class="page" id="page-shopify-seo">
+        <p class="crumb"><a href="#/">← All comparisons</a></p>
+        <article>
+          <h1>Shopify SEO blog writing: Frase vs Writesonic — which is worth paying for?</h1>
+          <p class="lede">You're a Shopify seller writing English product blog posts for Google traffic. Two well-known tools, two very different products underneath — and a price gap of about 2× at the entry tier.</p>
+          <p class="tools-line">Tools: <a href="https://www.frase.io" target="_blank" rel="noopener">Frase</a> · <a href="https://writesonic.com" target="_blank" rel="noopener">Writesonic</a></p>
+
+          <div class="verdict">
+            <p class="v-label">The short answer</p>
+            <p>If your core task is producing English SEO blog posts on a steady schedule — and you want each post checked against what's already ranking on Google before it goes live — start with Frase. If, on top of blogging, you want to monitor how your brand shows up in AI search platforms like ChatGPT and Gemini, consider Writesonic. If you're a small Shopify seller on a tight budget, don't buy an annual plan for either one before you've actually tried it.</p>
+          </div>
+
+          <div class="note"><strong>Where this page stands:</strong> based on current published pricing and feature documentation. The hands-on test described below is designed and in progress; the final ranking will be updated once both tools have run the same task.</div>
+
+          <h2>Two tools, two different jobs</h2>
+          <h3>Frase: SEO content research and optimization</h3>
+          <p>Frase is built around the target keyword. It analyzes the pages already ranking on Google, extracts the topics and coverage those pages share, helps you build an outline and a draft, and scores the draft for SEO as you work. It's closest to a workbench that runs from keyword research through to an optimized article.</p>
+          <h3>Writesonic: AI search visibility, plus content production</h3>
+          <p>Writesonic made its name as an AI writing tool, but its official positioning has shifted to an AI search-visibility platform. Article generation is still there; around it sit brand-exposure monitoring across AI search platforms, content strategy, and site audits.</p>
+          <p>The difference in one line: Frase cares about whether <em>this article</em> covers what the search results say the topic needs. Writesonic cares about how <em>the brand</em> performs across traditional search and AI search.</p>
+
+          <h2>The test we've set up</h2>
+          <p>One product, one brief, both tools. The test product is a rechargeable camping lantern, aimed at the US market. Core keyword: <em>rechargeable camping lantern</em>. Supporting keywords: <em>best camping lantern for outdoor use</em>, <em>rechargeable lantern with USB charging</em>, <em>camping lantern battery life</em>, <em>waterproof camping lantern</em>.</p>
+          <p>Each tool gets exactly the same real product information and the same deliverables: an outline (H1–H3), a ~1,500-word English article, 5 FAQs, 3 SEO title options, and a meta description of 150–160 characters. Anything not in the supplied product data must not be invented.</p>
+          <p>What we'll compare, in full:</p>
+          <ul>
+            <li>Keyword and search-results research</li>
+            <li>Outline structure and how well it matches search intent</li>
+            <li>How natural the English body text reads</li>
+            <li>Product-spec accuracy — nothing fabricated</li>
+            <li>FAQ quality</li>
+            <li>SEO title quality and meta description quality</li>
+            <li>Generation speed, and how easy a second optimization pass is</li>
+            <li>Pre-publish SEO optimization support (Frase's live SEO/GEO scoring is a documented feature; Writesonic's exact plan permissions to be confirmed in the test)</li>
+          </ul>
+          <p>Two easy-to-miss points. First, AI-generated text is not the same as correct product facts — specifications always defer to the product manual. Second, an SEO score is not a Google ranking. We'll also record how much human editing time each draft needs before it's publishable.</p>
+
+          <h2>Pricing</h2>
+          <table class="data">
+            <caption>Published pricing, checked November 2026. Re-check on the official pricing pages before buying — both vendors change plans.</caption>
+            <thead>
+              <tr><th>Tool</th><th>Plan</th><th class="num">Per month, billed annually</th><th class="num">Per month, billed monthly</th><th>Allowance</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="Tool">Frase</td><td data-label="Plan">Starter</td><td class="num" data-label="Annual billing">$39</td><td class="num" data-label="Monthly billing">$49</td><td data-label="Allowance">10 articles / month</td></tr>
+              <tr><td data-label="Tool">Frase</td><td data-label="Plan">Professional</td><td class="num" data-label="Annual billing">$103</td><td class="num" data-label="Monthly billing">$129</td><td data-label="Allowance">40 articles / month</td></tr>
+              <tr><td data-label="Tool">Frase</td><td data-label="Plan">Scale</td><td class="num" data-label="Annual billing">$239</td><td class="num" data-label="Monthly billing">$299</td><td data-label="Allowance">100 articles / month</td></tr>
+              <tr><td data-label="Tool">Writesonic</td><td data-label="Plan">Starter</td><td class="num" data-label="Annual billing">$79</td><td class="num" data-label="Monthly billing">$99</td><td data-label="Allowance">15 AI articles / month</td></tr>
+              <tr><td data-label="Tool">Writesonic</td><td data-label="Plan">Basic</td><td class="num" data-label="Annual billing">$199</td><td class="num" data-label="Monthly billing">$249</td><td data-label="Allowance">25 articles / month</td></tr>
+              <tr><td data-label="Tool">Writesonic</td><td data-label="Plan">Growth</td><td class="num" data-label="Annual billing">$399</td><td class="num" data-label="Monthly billing">$499</td><td data-label="Allowance">50 articles / month</td></tr>
+            </tbody>
+          </table>
+          <p class="table-note">Two caveats. Writesonic's Article Writer 6 in its 10-step mode consumes 20 credits per article, so the article allowance is not unlimited generation. And on publishing: Frase lists direct publishing to WordPress, Webflow, Sanity and Wix, Writesonic to WordPress — <strong>neither confirms native Shopify publishing</strong>, so budget your workflow as “generate, then paste into Shopify.”</p>
+
+          <h2>Pick this one if…</h2>
+          <div class="pick">
+            <p><span class="p-if">Pick Frase Starter if</span> you run 1–3 Shopify stores, publish 1–3 English posts a week, and want content organized around search intent. <span class="p-then">→ Frase Starter</span></p>
+          </div>
+          <div class="pick">
+            <p><span class="p-if">Pick Writesonic Starter if</span> you also want to monitor brand exposure in ChatGPT, Gemini and AI Overviews, and already have a content base to build on. Try Starter first — there's no reason to jump straight to Basic or Growth. <span class="p-then">→ Writesonic Starter</span></p>
+          </div>
+          <div class="pick">
+            <p><span class="p-if">Pick neither, for now, if</span> you have a single store, publish 2–4 posts a month, and haven't yet proven content marketing works for you. Run the workflow first with Keyword Planner, Search Console and a general-purpose AI assistant. <span class="p-then">→ Neither yet</span></p>
+          </div>
+
+          <h2>The verdict</h2>
+          <p>Under a specific set of conditions — small cross-border seller, Shopify store, English product SEO blog, Google traffic, cost control — our preliminary pick is <strong>Frase Starter</strong>. The reason is fit and price: its product focus matches the job and its entry tier costs about half of Writesonic's. That is not proof its generated articles are better. The final ranking waits for the head-to-head test above.</p>
+
+          <div class="disclosure">
+            <p><strong>Disclosure:</strong> this page may in future contain affiliate links to Frase, Writesonic and other tools mentioned. If you register or buy through such a link, we may earn a commission. A commission never raises the price you pay, and it does not buy a tool an unconditional recommendation here. The analysis, feature comparisons and recommendations on this page are based on publicly available product information and, where stated, hands-on testing — judge them against your own needs.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- ================= ARTICLE 2: PRODUCT VIDEO ================= -->
+      <section class="page" id="page-product-video">
+        <p class="crumb"><a href="#/">← All comparisons</a></p>
+        <article>
+          <h1>Product photo to ad video: invideo vs Pollo AI vs YouArt</h1>
+          <p class="lede">No film crew, no studio — just product photos. Which of these three tools turns them into an English ad video a cross-border seller can actually run?</p>
+          <p class="tools-line">Tools: <a href="https://invideo.io" target="_blank" rel="noopener">invideo</a> · <a href="https://pollo.ai" target="_blank" rel="noopener">Pollo AI</a> · <a href="https://youart.ai" target="_blank" rel="noopener">YouArt</a></p>
+
+          <div class="verdict">
+            <p class="v-label">The short answer</p>
+            <p>Want a finished video — voiceover, captions and a sales structure included — go to <strong>invideo</strong> first. Want a still photo to move naturally, with several underlying video models to choose from, pick <strong>Pollo AI</strong>. Starting from one product photo that first needs to become a set of scene images before you can batch-produce assets, pick <strong>YouArt</strong>.</p>
+          </div>
+
+          <div class="note"><strong>Where this page stands:</strong> this is a first-stage roundup of positioning and published pricing. The formal hands-on review will run the standard task below and add real screenshots and per-generation credit costs. Anything not yet tested is labelled as such.</div>
+
+          <h2>Three different kinds of tool</h2>
+          <h3>invideo — the finished-video pipeline</h3>
+          <p>A full-process tool for finished videos: AI scriptwriting, English voiceover (integrating ElevenLabs and others), a stock media library, and a timeline editor. Feed it selling points and product images, and export a video that's ready to run as an ad.</p>
+          <h3>Pollo AI — a multi-model motion engine</h3>
+          <p>Pollo aggregates image-to-video models — Kling, Seedance, Wan, MiniMax and more — behind one account. Each generation produces roughly a 5-second clip. Voiceover and the final edit happen in other tools, so it suits sellers who already have editing skills and want high-quality B-roll.</p>
+          <h3>YouArt — canvas first, video second</h3>
+          <p>A workflow canvas combined with an image-and-video platform. You can start image-to-image — background replacement, scene extension — and only then hand the results to a video model. That suits sellers whose only asset is a factory white-background photo and who need to multiply it into scenes first.</p>
+
+          <h2>The test we've set up</h2>
+          <p>Test product: a smart insulated bottle with a temperature display, priced at $29.99. Inputs: one white-background photo, one 45-degree camping-scene photo, one close-up pouring shot, and one fixed English script (a 30-second version; the 15-second version uses its first two lines). Output: one 15-second and one 30-second video, both 9:16 vertical.</p>
+          <p>What we'll compare, in full:</p>
+          <ul>
+            <li>Product fidelity — does the logo or the LED display deform?</li>
+            <li>Motion coherence and physical logic</li>
+            <li>English voiceover and captions</li>
+            <li>Fit for 9:16 vertical</li>
+            <li>Pacing control at 15 vs 30 seconds</li>
+            <li>Time per generation</li>
+            <li>Free-tier limits: invideo resets a limited credit balance weekly; Pollo gives new accounts 20 credits, with a watermark; YouArt offers a free queue mode for some models, capped per day</li>
+          </ul>
+
+          <h2>Pricing</h2>
+          <table class="data">
+            <caption>Published pricing, checked November 2026. Annual figures are the per-month equivalent on annual billing. Re-check each official pricing page before buying.</caption>
+            <thead>
+              <tr><th>Tier</th><th>invideo</th><th>Pollo AI</th><th>YouArt</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Tier"><strong>Free</strong></td>
+                <td data-label="invideo">$0 — limited credits, reset weekly, no card required</td>
+                <td data-label="Pollo AI">$0 — 20 credits on signup, watermarked output</td>
+                <td data-label="YouArt">$0 — some models via a free queue (daily caps), may carry a small watermark</td>
+              </tr>
+              <tr>
+                <td data-label="Tier"><strong>Entry</strong></td>
+                <td data-label="invideo">Starter $20/mo ($10 on annual billing) — 400 credits per seat</td>
+                <td data-label="Pollo AI">Lite $15/mo (about $10–12 on annual billing) — 300–400 credits, watermark removed</td>
+                <td data-label="YouArt">Basic $11/mo ($7.99 on annual billing) — 1,000 credits</td>
+              </tr>
+              <tr>
+                <td data-label="Tier"><strong>Mid</strong></td>
+                <td data-label="invideo">Plus $60/mo (about $24–30 on annual billing) — 2,000 credits</td>
+                <td data-label="Pollo AI">Pro $29/mo (about $14.50–25 on annual billing) — from 800 credits</td>
+                <td data-label="YouArt">Pro $36/mo ($23.99 on annual billing) — 3,300 credits</td>
+              </tr>
+              <tr>
+                <td data-label="Tier"><strong>Top</strong></td>
+                <td data-label="invideo">Max $150/mo — 5,000 credits</td>
+                <td data-label="Pollo AI">Ultra $129/mo ($99 on annual billing) — from 5,000 credits</td>
+                <td data-label="YouArt">Max $198/mo ($119.99 on annual billing); Team $435/mo ($263.99 on annual billing)</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="table-note">Credits do not roll over (check YouArt's pricing page for its rollover rules). All three publish commercial-use terms — read the fine print for your plan before running ads. Two cost warnings: Pollo and YouArt charge per generation, so your reject rate decides the real cost per usable clip; and for stable 1080p output on invideo, budget at the Plus tier rather than Starter.</p>
+
+          <h2>Pick this one if…</h2>
+          <div class="pick">
+            <p><span class="p-if">Pick invideo if</span> you're a solo seller testing products, you don't edit video, and speed matters more than fine control. <span class="p-then">→ invideo</span></p>
+          </div>
+          <div class="pick">
+            <p><span class="p-if">Pick Pollo AI if</span> you're a brand seller with an editor. You can audition several models for the best product fidelity, and finishing in an external editor gives you the most control. <span class="p-then">→ Pollo AI</span></p>
+          </div>
+          <div class="pick">
+            <p><span class="p-if">Pick YouArt if</span> all you have is white-background photos and no scene shots at all. Expand the scenes first, then convert them to video. <span class="p-then">→ YouArt</span></p>
+          </div>
+          <div class="pick">
+            <p><span class="p-if">Pick the $0 combination route if</span> you want to validate the workflow before paying anyone: expand images on YouArt's free tier, generate clips with Pollo's signup credits, assemble the finished video with invideo's free credits. Pay only once the pipeline works. <span class="p-then">→ Free tiers, combined</span></p>
+          </div>
+
+          <div class="disclosure">
+            <p><strong>Disclosure:</strong> some outbound links on this page may in future be affiliate links; if you register or buy through one, we may earn a commission. It does not affect the evaluation, and anything we have not hands-on tested is labelled as such.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- ================= ARTICLE 3: THESIS POLISH ================= -->
+      <section class="page" id="page-thesis-polish">
+        <p class="crumb"><a href="#/">← All comparisons</a></p>
+        <article>
+          <h1>Thesis and dissertation polishing: Wordvice AI vs Frase</h1>
+          <p class="lede">Your supervisor says your draft “doesn't read like academic English.” Before you pay for anything, work out which problem you actually have — because these two tools are not two answers to the same question.</p>
+          <p class="tools-line">Tools: <a href="https://wordvice.ai" target="_blank" rel="noopener">Wordvice AI</a> · <a href="https://www.frase.io" target="_blank" rel="noopener">Frase</a></p>
+
+          <div class="verdict">
+            <p class="v-label">The short answer</p>
+            <p>Don't rush into a two-way choice. Wordvice AI works on the language layer — grammar, wording, whether your English sounds academic. Frase is fundamentally a writing-optimization tool for content marketing and SEO, and its direct help for polishing a student's thesis is limited. If your problem is a supervisor saying “this doesn't read like academic English,” start with Wordvice AI. If your paragraph logic and argument structure are what's being criticized, Frase can't save that either — go back and fix the outline first.</p>
+          </div>
+
+          <div class="note"><strong>Where this page stands:</strong> based on current published pricing and feature documentation; hands-on test in progress. Figures in the comparison table are limited to what each official site publishes.</div>
+
+          <h2>First, separate the two layers of the problem</h2>
+          <h3>Layer one: the language</h3>
+          <p>The grammar is technically fine, but the collocations are odd. Tenses drift. Informal words slip in. Sentences lack the connective phrases academic writing expects, and passive constructions and nominalizations sound unnatural. This is the problem Wordvice AI is built to solve: AI grammar checking, rewriting and polishing, and academic style adjustment, aimed explicitly at researchers and students. In a published academic comparison of four rewriting tools — Writefull, ChatGPT-4.1, Wordvice and QuillBot — Wordvice stood out for raising the linguistic complexity of academic text.</p>
+          <h3>Layer two: the structure</h3>
+          <p>Paragraphs don't build on each other. The argument skips steps. The literature review is a list of papers rather than an argument. No polishing tool fixes this at the root — and it's not what Frase is for. Frase is an AI content-writing and optimization platform for content creators, SEO practitioners and marketing teams; its home scenario is blog posts and SEO content, not academic language.</p>
+          <p>So, honestly: for the specific job of polishing a student's thesis, these are not equivalent options. Wordvice AI is the directly relevant tool. Frase is a tool whose fit you have to examine carefully before assuming it applies.</p>
+
+          <h2>Side by side</h2>
+          <table class="data">
+            <caption>From each tool's official site, checked November 2026. Anything a site doesn't publish is marked as such rather than guessed.</caption>
+            <thead>
+              <tr><th></th><th>Wordvice AI</th><th>Frase</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label=""><strong>Focus</strong></td>
+                <td data-label="Wordvice AI">AI grammar checking, rewriting and polishing, academic style adjustment, online plagiarism check, AI-content detection — for researchers and students</td>
+                <td data-label="Frase">AI content writing and SEO optimization: SERP analysis, outline generation, brand voice, rank-ready article generation — for content marketing teams</td>
+              </tr>
+              <tr>
+                <td data-label=""><strong>Free allowance</strong></td>
+                <td data-label="Wordvice AI">Free basic plan: 5,000 words per month, up to 500 words per check</td>
+                <td data-label="Frase">7-day free trial (5 articles, 10 briefs, etc.); no permanent free plan</td>
+              </tr>
+              <tr>
+                <td data-label=""><strong>Price</strong></td>
+                <td data-label="Wordvice AI">Premium $9.95/mo on annual billing ($19.95 monthly); Premium PRO $26.95/mo on annual billing ($29.95 monthly); team plans on request</td>
+                <td data-label="Frase">Starter $49/mo ($39 on annual billing); Professional $129/mo ($103 on annual billing); Enterprise custom</td>
+              </tr>
+              <tr>
+                <td data-label=""><strong>Fit for thesis polishing</strong></td>
+                <td data-label="Wordvice AI">Direct fit: grammar, wording, academic expression</td>
+                <td data-label="Frase">Not a direct fit: its preset scenario is SEO content</td>
+              </tr>
+              <tr>
+                <td data-label=""><strong>Academic-integrity features</strong></td>
+                <td data-label="Wordvice AI">AI-content detection included; basic plan covers 15,000 characters per month</td>
+                <td data-label="Frase">Not shown on its official site</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2>The academic-integrity line</h2>
+          <p>Using AI to fix your language is not the same as using AI to generate your content. If the arguments, analysis, data and citations in the draft are yours and AI only touches grammar and wording, there is no essential difference from a spellchecker. Asking AI to “write a discussion paragraph” or “generate the analysis” is ghostwriting — a different thing entirely.</p>
+          <p>Practical safeguards: accept edits one at a time in suggestion mode rather than wholesale; keep your original draft versions; and check your own university's AI policy before you submit.</p>
+
+          <h2>Pick this one if…</h2>
+          <div class="pick">
+            <p><span class="p-if">Pick Wordvice AI if</span> your supervisor's comments are about grammar, informal wording, or prose that “isn't academic.” Try two paragraphs on the free plan first, and check how accurately it handles your field's terminology. <span class="p-then">→ Wordvice AI</span></p>
+          </div>
+          <div class="pick">
+            <p><span class="p-if">Pick neither tool if</span> the criticism is about logic and structure. Don't open a polishing tool at all: extract the first sentence of every paragraph and read them in sequence to test the argument's spine. Using Frase on academic argumentation is the wrong tool for the job — take the draft to a writing centre, or ask a senior colleague to read it. <span class="p-then">→ Neither — fix the outline</span></p>
+          </div>
+          <div class="pick">
+            <p><span class="p-if">Pick Wordvice's free plan if</span> you need a final safety check before submission on a limited budget. Run the grammar pass for free — and don't buy Frase for this job. <span class="p-then">→ Wordvice AI, free plan</span></p>
+          </div>
+          <div class="pick">
+            <p><span class="p-if">Pick only the grammar layer if</span> you work in the humanities or social sciences, where writing style itself can be contested. Accept spelling-and-grammar-level edits, and decline any “optimization” that restructures your sentences. <span class="p-then">→ Wordvice AI, grammar edits only</span></p>
+          </div>
+
+          <div class="disclosure">
+            <p><strong>Disclosure:</strong> this page may in future contain affiliate links. If you buy a paid product through a link here, we may receive a small commission — it does not affect the judgement you should make. Our advice stands either way: use the free allowance or trial period and judge for yourself before paying for anything on anyone's recommendation.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- ================= PLACEHOLDER 4: BIRTHDAY VIDEO ================= -->
+      <section class="page" id="page-birthday-video">
+        <p class="crumb"><a href="#/">← All comparisons</a></p>
+        <article>
+          <h1>Old photo for a birthday video: VisionStory vs Pollo</h1>
+          <p class="lede">Which makes an old photo talk convincingly for a parent's birthday video.</p>
+          <p class="tools-line">Tools: <a href="https://visionstory.ai" target="_blank" rel="noopener">VisionStory</a> · <a href="https://pollo.ai" target="_blank" rel="noopener">Pollo AI</a></p>
+
+          <div class="status-banner"><span class="dot"></span> In progress — hands-on test in preparation</div>
+
+          <h2>What this page will answer</h2>
+          <p>The job is specific: take one old family photo, give it a short spoken birthday message, and produce a talking-photo video that still looks and sounds like the person in the picture. Both tools claim to do this. The differences that matter are likeness, lip-sync, and how natural the expression stays while the photo “talks.”</p>
+          <h2>The test we're preparing</h2>
+          <ul>
+            <li>One and the same old photo, and one and the same birthday script, into both tools</li>
+            <li>Likeness: does the face stay recognizably the person in the photo?</li>
+            <li>Lip-sync and expression: does the speech match the mouth, and does the face avoid the uncanny drift these tools are known for?</li>
+            <li>Voice: supplied recording vs built-in voices, and how each handles it</li>
+            <li>Cost per finished video on each tool's current published pricing</li>
+          </ul>
+          <p>The verdict — in the usual “Pick this one if…” form — lands here once both tools have run the same photo and the same script. Until then, we won't guess.</p>
+        </article>
+      </section>
+
+      <!-- ================= PLACEHOLDER 5: ETSY HOODIE ================= -->
+      <section class="page" id="page-etsy-hoodie">
+        <p class="crumb"><a href="#/">← All comparisons</a></p>
+        <article>
+          <h1>Etsy hoodie designs and mockups: Vaybel</h1>
+          <p class="lede">Vaybel for Etsy print-on-demand: how it handles hoodie designs and mockups, and who it suits.</p>
+          <p class="tools-line">Tool: <a href="https://vaybel.com" target="_blank" rel="noopener">Vaybel</a></p>
+
+          <div class="status-banner"><span class="dot"></span> In progress — hands-on test in preparation</div>
+
+          <div class="note"><strong>One difference from the other pages:</strong> this one is a single-tool review, not a head-to-head. Vaybel is the tool under test; the page will say plainly who it suits and who it doesn't, rather than forcing a comparison that doesn't exist.</div>
+
+          <h2>What this page will answer</h2>
+          <ul>
+            <li>Design generation: what its hoodie print designs actually look like at print size</li>
+            <li>Mockups: how its hoodie mockups present in an Etsy listing context</li>
+            <li>Workflow fit: how it plugs into an Etsy print-on-demand process, end to end</li>
+            <li>Pricing on its current published plans, and what the free tier really allows</li>
+            <li>Who it suits — and who should look elsewhere</li>
+          </ul>
+          <p>The review lands here once the hands-on test is done. Until then, we won't guess.</p>
+        </article>
+      </section>
+
+    </main>
+
+    <footer class="site">
+      <div class="foot-inner">
+        <span>Prices and features from each tool's official pages, checked November 2026.</span>
+        <nav aria-label="Footer">
+          <a href="#/shopify-seo">Shopify SEO</a>
+          <a href="#/product-video">Ad video</a>
+          <a href="#/thesis-polish">Thesis polish</a>
+          <a href="#/birthday-video">Birthday video</a>
+          <a href="#/etsy-hoodie">Etsy hoodies</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var routes = {
+          "/": "page-home",
+          "/shopify-seo": "page-shopify-seo",
+          "/product-video": "page-product-video",
+          "/thesis-polish": "page-thesis-polish",
+          "/birthday-video": "page-birthday-video",
+          "/etsy-hoodie": "page-etsy-hoodie"
+        };
+        var titles = {
+          "page-home": "Pick the right AI tool for one specific job",
+          "page-shopify-seo": "Shopify SEO blog writing: Frase vs Writesonic",
+          "page-product-video": "Product photo to ad video: invideo vs Pollo AI vs YouArt",
+          "page-thesis-polish": "Thesis and dissertation polishing: Wordvice AI vs Frase",
+          "page-birthday-video": "Old photo for a birthday video: VisionStory vs Pollo",
+          "page-etsy-hoodie": "Etsy hoodie designs and mockups: Vaybel"
+        };
+        function render() {
+          var hash = window.location.hash.replace(/^#/, "");
+          if (!hash) hash = "/";
+          var id = routes[hash] || "page-home";
+          var pages = document.querySelectorAll(".page");
+          for (var i = 0; i < pages.length; i++) {
+            pages[i].classList.toggle("active", pages[i].id === id);
+          }
+          document.title = titles[id] || titles["page-home"];
+          window.scrollTo(0, 0);
+        }
+        window.addEventListener("hashchange", render);
+        render();
+      })();
+    </script>
+  </body>
+</html>
